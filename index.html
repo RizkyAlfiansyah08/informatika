@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KURO FASHION — Modern Apparel & Boutique</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+          },
+          colors: {
+            brand: {
+              dark: '#141414',
+              light: '#FAF9F6',
+              accent: '#B8860B',
+              muted: '#737373'
+            }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+
+<body class="bg-brand-light text-brand-dark font-sans antialiased">
+
+  <!-- Navbar -->
+  <header class="sticky top-0 z-40 bg-brand-light/90 backdrop-blur-md border-b border-stone-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+
+        <a href="#" class="font-serif text-2xl font-bold tracking-wider">
+          KURO<span class="text-brand-accent">.</span>
+        </a>
+
+        <nav class="hidden md:flex space-x-8 text-sm font-medium">
+          <a href="#beranda" class="hover:text-brand-accent transition">Beranda</a>
+          <a href="#katalog" class="hover:text-brand-accent transition">Katalog</a>
+          <a href="#lokasi" class="hover:text-brand-accent transition">Lokasi & Alamat</a>
+        </nav>
+
+        <div class="flex items-center space-x-4">
+          <button onclick="toggleCart()" class="relative p-2 hover:bg-stone-200/60 rounded-full transition" aria-label="Keranjang Belanja">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+            </svg>
+            <span id="cart-badge" class="absolute -top-0.5 -right-0.5 bg-brand-dark text-white text-[11px] font-semibold w-5 h-5 rounded-full flex items-center justify-center">0</span>
+          </button>
+
+          <button onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-lg hover:bg-stone-200/60">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="hidden md:hidden border-t border-stone-200 bg-brand-light px-4 py-4 space-y-3 text-sm font-medium">
+      <a href="#beranda" onclick="toggleMobileMenu()" class="block py-1 hover:text-brand-accent">Beranda</a>
+      <a href="#katalog" onclick="toggleMobileMenu()" class="block py-1 hover:text-brand-accent">Katalog</a>
+      <a href="#lokasi" onclick="toggleMobileMenu()" class="block py-1 hover:text-brand-accent">Lokasi & Alamat</a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="beranda" class="relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24 grid md:grid-cols-2 gap-12 items-center">
+
+      <div class="space-y-6">
+        <span class="inline-block text-xs uppercase tracking-[0.2em] text-brand-accent font-semibold">
+          Koleksi Terbaru 2026
+        </span>
+
+        <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight">
+          Gaya Minimalis untuk Setiap Langkah Anda.
+        </h1>
+
+        <p class="text-brand-muted text-base sm:text-lg max-w-md leading-relaxed">
+          Potongan presisi dengan material pilihan yang nyaman dipakai sepanjang hari. Temukan koleksi eksklusif secara online maupun di butik kami.
+        </p>
+
+        <div class="flex flex-wrap gap-4 pt-2">
+          <a href="#katalog" class="bg-brand-dark text-white px-7 py-3.5 text-sm font-medium tracking-wide hover:bg-stone-800 transition">
+            Belanja Sekarang
+          </a>
+
+          <a href="#lokasi" class="border border-brand-dark px-7 py-3.5 text-sm font-medium tracking-wide hover:bg-brand-dark hover:text-white transition">
+            Kunjungi Butik
+          </a>
+        </div>
+      </div>
+
+      <div class="relative">
+        <div class="aspect-[4/5] rounded-2xl overflow-hidden shadow-xl bg-stone-200">
+          <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=900&q=80" alt="Koleksi Fashion KURO" class="w-full h-full object-cover" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Katalog Produk -->
+  <section id="katalog" class="py-20 bg-white border-y border-stone-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold">Katalog Produk</h2>
+          <p class="text-brand-muted mt-2 text-sm sm:text-base">
+            Pilih ukuran favorit Anda dan tambahkan ke tas belanja.
+          </p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-3">
+          <input type="text" id="search-input" oninput="filterProducts()" placeholder="Cari produk..." class="border border-stone-300 rounded-lg px-4 py-2 text-sm focus:outline-none focus:border-brand-dark" />
+
+          <div class="flex gap-2 overflow-x-auto pb-1 sm:pb-0">
+            <button onclick="setCategory('Semua')" class="cat-btn active bg-brand-dark text-white px-4 py-2 rounded-lg text-xs font-medium transition">Semua</button>
+            <button onclick="setCategory('Wanita')" class="cat-btn bg-stone-100 text-brand-dark hover:bg-stone-200 px-4 py-2 rounded-lg text-xs font-medium transition">Wanita</button>
+            <button onclick="setCategory('Pria')" class="cat-btn bg-stone-100 text-brand-dark hover:bg-stone-200 px-4 py-2 rounded-lg text-xs font-medium transition">Pria</button>
+            <button onclick="setCategory('Aksesoris')" class="cat-btn bg-stone-100 text-brand-dark hover:bg-stone-200 px-4 py-2 rounded-lg text-xs font-medium transition">Aksesoris</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8"></div>
+    </div>
+  </section>
+
+  <!-- Lokasi Toko -->
+  <section id="lokasi" class="py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <span class="text-xs uppercase tracking-[0.2em] text-brand-accent font-semibold">Flagship Store</span>
+
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold mt-2">
+          Alamat & Lokasi Toko
+        </h2>
+
+        <p class="text-brand-muted mt-3 text-sm sm:text-base">
+          Ingin mencoba langsung bahan dan ukuran? Kunjungi butik KURO FASHION di Lenteng Agung, Jakarta Selatan.
+        </p>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-8 items-stretch bg-white border border-stone-200 rounded-2xl overflow-hidden shadow-sm">
+
+        <div class="lg:col-span-5 p-8 sm:p-10 flex flex-col justify-between space-y-8">
+
+          <div class="space-y-6">
+
+            <div>
+              <h3 class="font-serif text-2xl font-bold">KURO Flagship Boutique</h3>
+              <p class="text-sm text-brand-muted mt-1">
+                Lenteng Agung, Jakarta Selatan
+              </p>
+            </div>
+
+            <div class="space-y-4 text-sm">
+
+              <div>
+                <p class="font-semibold">Alamat Lengkap</p>
+
+                <p id="store-address" class="text-brand-muted mt-0.5 leading-relaxed">
+                  Lenteng Agung, Kecamatan Jagakarsa, Kota Jakarta Selatan, DKI Jakarta, Indonesia.
+                </p>
+
+                <button onclick="copyAddress()" class="mt-2 text-xs font-medium text-brand-accent hover:underline">
+                  Salin Alamat
+                </button>
+              </div>
+
+              <div>
+                <p class="font-semibold">Jam Operasional</p>
+                <p class="text-brand-muted mt-0.5">
+                  Senin – Minggu: 10.00 – 21.00 WIB
+                </p>
+              </div>
+
+              <div>
+                <p class="font-semibold">Kontak & Layanan Pelanggan</p>
+
+                <p class="text-brand-muted mt-0.5">
+                  +62 831-5901-7398
+                </p>
+
+                <p class="text-brand-muted mt-0.5">
+                  halo@kurofashion.id
+                </p>
+              </div>
+
+            </div>
+          </div>
+
+          <div class="pt-4 border-t border-stone-100 flex flex-wrap gap-3">
+
+            <a href="https://wa.me/6283159017398?text=Halo%20KURO%20Fashion,%20saya%20ingin%20bertanya%20tentang%20produk."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex-1 text-center bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-medium py-3 px-4 rounded-lg transition">
+              Chat WhatsApp
+            </a>
+
+            <a href="https://www.google.com/maps/search/?api=1&query=Lenteng+Agung+Jakarta+Selatan"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex-1 text-center border border-brand-dark hover:bg-brand-dark hover:text-white text-sm font-medium py-3 px-4 rounded-lg transition">
+              Buka Google Maps
+            </a>
+
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 min-h-[340px] bg-stone-200">
+
+          <iframe
+            title="Lokasi Butik KURO Fashion Lenteng Agung"
+            class="w-full h-full min-h-[340px] border-0"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            src="https://www.google.com/maps?q=Lenteng+Agung,+Jakarta+Selatan&output=embed">
+          </iframe>
+
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-brand-dark text-stone-300 py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-sm">
+
+      <div class="font-serif text-xl font-bold text-white">
+        KURO<span class="text-brand-accent">.</span>
+      </div>
+
+      <p class="text-stone-400 text-center sm:text-left">
+        &copy; 2026 KURO Fashion Indonesia. Lenteng Agung, Jakarta Selatan.
+      </p>
+
+    </div>
+  </footer>
+
+  <!-- Keranjang Belanja -->
+  <div id="cart-drawer" class="fixed inset-0 z-50 hidden">
+
+    <div onclick="toggleCart()" class="absolute inset-0 bg-black/50 backdrop-blur-xs"></div>
+
+    <div class="absolute right-0 top-0 h-full w-full max-w-md bg-white shadow-2xl flex flex-col">
+
+      <div class="p-6 border-b border-stone-200 flex items-center justify-between">
+        <h3 class="font-serif text-xl font-bold">Tas Belanja</h3>
+        <button onclick="toggleCart()" class="p-1.5 hover:bg-stone-100 rounded-lg text-stone-500">&times;</button>
+      </div>
+
+      <div id="cart-items" class="flex-1 overflow-y-auto p-6 space-y-4">
+        <p class="text-sm text-brand-muted text-center py-12">
+          Tas belanja Anda masih kosong.
+        </p>
+      </div>
+
+      <div id="cart-footer" class="p-6 border-t border-stone-200 bg-stone-50 hidden space-y-4">
+
+        <div class="flex justify-between items-center text-base font-semibold">
+          <span>Total Pembayaran</span>
+          <span id="cart-total">Rp 0</span>
+        </div>
+
+        <button onclick="openCheckout()" class="w-full bg-brand-dark text-white py-3.5 rounded-lg text-sm font-medium hover:bg-stone-800 transition">
+          Lanjut ke Checkout
+        </button>
+
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Modal Checkout -->
+  <div id="checkout-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60">
+
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 sm:p-8 shadow-2xl">
+
+      <div class="flex justify-between items-center mb-5">
+        <h3 class="font-serif text-2xl font-bold">Detail Pengiriman</h3>
+
+        <button onclick="closeCheckout()" class="text-stone-400 hover:text-stone-700 text-xl">
+          &times;
+        </button>
+      </div>
+
+      <form onsubmit="submitOrder(event)" class="space-y-4 text-sm">
+
+        <div>
+          <label class="block font-medium mb-1">Nama Lengkap</label>
+          <input
+            id="checkout-name"
+            type="text"
+            required
+            placeholder="Contoh: Rina Wijaya"
+            class="w-full border border-stone-300 rounded-lg px-3.5 py-2.5 focus:outline-none focus:border-brand-dark" />
+        </div>
+
+        <div>
+          <label class="block font-medium mb-1">Nomor WhatsApp</label>
+          <input
+            id="checkout-phone"
+            type="tel"
+            required
+            placeholder="0812xxxxxxxx"
+            class="w-full border border-stone-300 rounded-lg px-3.5 py-2.5 focus:outline-none focus:border-brand-dark" />
+        </div>
+
+        <div>
+          <label class="block font-medium mb-1">Alamat Pengiriman</label>
+          <textarea
+            id="checkout-address"
+            required
+            rows="3"
+            placeholder="Nama jalan, nomor rumah, kecamatan, kota..."
+            class="w-full border border-stone-300 rounded-lg px-3.5 py-2.5 focus:outline-none focus:border-brand-dark"></textarea>
+        </div>
+
+        <div>
+          <label class="block font-medium mb-1">Metode Pengiriman</label>
+          <select
+            id="checkout-shipping"
+            class="w-full border border-stone-300 rounded-lg px-3.5 py-2.5 focus:outline-none focus:border-brand-dark">
+            <option>Kurir Reguler (2-3 Hari)</option>
+            <option>Instant / Same Day (Jakarta)</option>
+            <option>Ambil di Butik (Lenteng Agung)</option>
+          </select>
+        </div>
+
+        <button
+          type="submit"
+          class="w-full bg-emerald-700 hover:bg-emerald-800 text-white py-3 rounded-lg font-medium transition mt-2">
+          Kirim Pesanan via WhatsApp
+        </button>
+
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 bg-brand-dark text-white text-xs sm:text-sm px-5 py-3 rounded-lg shadow-lg transform translate-y-20 opacity-0 transition-all duration-300"></div>
+
+  <!-- JavaScript -->
+  <script>
+
+    const products = [
+      {
+        id: 1,
+        name: "Linen Relaxed Blazer",
+        category: "Wanita",
+        price: 549000,
+        image: "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 2,
+        name: "Kemeja Katun Oxford",
+        category: "Pria",
+        price: 329000,
+        image: "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 3,
+        name: "Pleated Midi Dress",
+        category: "Wanita",
+        price: 479000,
+        image: "https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 4,
+        name: "Celana Chino Slim Fit",
+        category: "Pria",
+        price: 389000,
+        image: "https://images.unsplash.com/photo-1473966968600-fa801b869a1a?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 5,
+        name: "Structured Leather Tote",
+        category: "Aksesoris",
+        price: 620000,
+        image: "https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 6,
+        name: "Knit Cardigan Oversized",
+        category: "Wanita",
+        price: 410000,
+        image: "https://images.unsplash.com/photo-1434389677669-e08b4cac3105?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 7,
+        name: "Jaket Overshirt Kanvas",
+        category: "Pria",
+        price: 495000,
+        image: "https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 8,
+        name: "Kacamata Klasik Tortoise",
+        category: "Aksesoris",
+        price: 275000,
+        image: "https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=700&q=80"
+      }
+    ];
+
+    let selectedCategory = "Semua";
+    let selectedSizes = {};
+    let cart = [];
+
+    const formatRupiah = (num) =>
+      "Rp " + num.toLocaleString("id-ID");
+
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+
+      toast.textContent = message;
+
+      toast.classList.remove(
+        "translate-y-20",
+        "opacity-0"
+      );
+
+      setTimeout(() => {
+        toast.classList.add(
+          "translate-y-20",
+          "opacity-0"
+        );
+      }, 2600);
+    }
+
+    function setCategory(cat) {
+      selectedCategory = cat;
+
+      document.querySelectorAll(".cat-btn").forEach(btn => {
+
+        if (btn.textContent === cat) {
+
+          btn.className =
+            "cat-btn active bg-brand-dark text-white px-4 py-2 rounded-lg text-xs font-medium transition";
+
+        } else {
+
+          btn.className =
+            "cat-btn bg-stone-100 text-brand-dark hover:bg-stone-200 px-4 py-2 rounded-lg text-xs font-medium transition";
+
+        }
+
+      });
+
+      filterProducts();
+    }
+
+    function selectSize(productId, size) {
+      selectedSizes[productId] = size;
+      filterProducts();
+    }
+
+    function filterProducts() {
+
+      const keyword = document
+        .getElementById("search-input")
+        .value.toLowerCase();
+
+      const filtered = products.filter(p => {
+
+        const matchCat =
+          selectedCategory === "Semua" ||
+          p.category === selectedCategory;
+
+        const matchSearch =
+          p.name.toLowerCase().includes(keyword);
+
+        return matchCat && matchSearch;
+
+      });
+
+      renderProducts(filtered);
+    }
+
+    function renderProducts(list) {
+
+      const grid = document.getElementById("product-grid");
+
+      if (list.length === 0) {
+
+        grid.innerHTML = `
+          <p class="col-span-full text-center text-brand-muted py-12">
+            Produk tidak ditemukan.
+          </p>
+        `;
+
+        return;
+      }
+
+      grid.innerHTML = list.map(product => {
+
+        const currentSize =
+          selectedSizes[product.id] ||
+          (product.category === "Aksesoris" ? "All Size" : "M");
+
+        const sizes = product.category === "Aksesoris"
+          ? ["All Size"]
+          : ["S", "M", "L", "XL"];
+
+        return `
+          <div class="group flex flex-col justify-between bg-brand-light rounded-xl border border-stone-200 overflow-hidden hover:shadow-md transition">
+
+            <div>
+
+              <div class="aspect-[3/4] overflow-hidden bg-stone-200 relative">
+
+                <img
+                  src="${product.image}"
+                  alt="${product.name}"
+                  class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+
+                <span class="absolute top-3 left-3 bg-white/90 backdrop-blur-xs text-[11px] font-medium px-2.5 py-1 rounded-md">
+                  ${product.category}
+                </span>
+
+              </div>
+
+              <div class="p-4">
+
+                <h3 class="font-medium text-base text-brand-dark">
+                  ${product.name}
+                </h3>
+
+                <p class="text-brand-accent font-semibold text-sm mt-1">
+                  ${formatRupiah(product.price)}
+                </p>
+
+                <div class="mt-3 flex items-center gap-1.5">
+
+                  ${sizes.map(sz => `
+
+                    <button
+                      onclick="selectSize(${product.id}, '${sz}')"
+                      class="px-2.5 py-1 text-xs rounded border transition ${
+                        currentSize === sz
+                          ? 'border-brand-dark bg-brand-dark text-white'
+                          : 'border-stone-300 text-stone-600 hover:border-brand-dark'
+                      }">
+
+                      ${sz}
+
+                    </button>
+
+                  `).join("")}
+
+                </div>
+              </div>
+            </div>
+
+            <div class="px-4 pb-4">
+
+              <button
+                onclick="addToCart(${product.id})"
+                class="w-full bg-brand-dark text-white text-xs font-medium py-3 rounded-lg hover:bg-stone-800 transition">
+
+                + Tambah ke Tas
+
+              </button>
+
+            </div>
+
+          </div>
+        `;
+
+      }).join("");
+    }
+
+    function addToCart(productId) {
+
+      const product = products.find(
+        p => p.id === productId
+      );
+
+      const size = selectedSizes[productId] ||
+        (product.category === "Aksesoris" ? "All Size" : "M");
+
+      const existing = cart.find(item =>
+        item.id === productId &&
+        item.size === size
+      );
+
+      if (existing) {
+
+        existing.qty += 1;
+
+      } else {
+
+        cart.push({
+          ...product,
+          size,
+          qty: 1
+        });
+
+      }
+
+      updateCartUI();
+
+      showToast(
+        `${product.name} (${size}) ditambahkan ke tas`
+      );
+    }
+
+    function changeQty(index, delta) {
+
+      cart[index].qty += delta;
+
+      if (cart[index].qty <= 0) {
+        cart.splice(index, 1);
+      }
+
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+
+      const badge =
+        document.getElementById("cart-badge");
+
+      const itemsContainer =
+        document.getElementById("cart-items");
+
+      const footer =
+        document.getElementById("cart-footer");
+
+      const totalEl =
+        document.getElementById("cart-total");
+
+      const totalQty = cart.reduce(
+        (sum, item) => sum + item.qty,
+        0
+      );
+
+      const totalPrice = cart.reduce(
+        (sum, item) => sum + item.price * item.qty,
+        0
+      );
+
+      badge.textContent = totalQty;
+
+      if (cart.length === 0) {
+
+        itemsContainer.innerHTML = `
+          <p class="text-sm text-brand-muted text-center py-12">
+            Tas belanja Anda masih kosong.
+          </p>
+        `;
+
+        footer.classList.add("hidden");
+
+        return;
+      }
+
+      footer.classList.remove("hidden");
+
+      totalEl.textContent = formatRupiah(totalPrice);
+
+      itemsContainer.innerHTML = cart.map((item, idx) => `
+
+        <div class="flex gap-4 border-b border-stone-100 pb-4">
+
+          <img
+            src="${item.image}"
+            alt="${item.name}"
+            class="w-16 h-20 object-cover rounded-lg bg-stone-100" />
+
+          <div class="flex-1">
+
+            <h4 class="text-sm font-medium">
+              ${item.name}
+            </h4>
+
+            <p class="text-xs text-brand-muted mt-0.5">
+              Ukuran: ${item.size}
+            </p>
+
+            <p class="text-xs font-semibold text-brand-accent mt-1">
+              ${formatRupiah(item.price)}
+            </p>
+
+            <div class="flex items-center gap-2 mt-2">
+
+              <button
+                onclick="changeQty(${idx}, -1)"
+                class="w-6 h-6 border border-stone-300 rounded text-xs hover:bg-stone-100">
+                -
+              </button>
+
+              <span class="text-xs font-medium w-4 text-center">
+                ${item.qty}
+              </span>
+
+              <button
+                onclick="changeQty(${idx}, 1)"
+                class="w-6 h-6 border border-stone-300 rounded text-xs hover:bg-stone-100">
+                +
+              </button>
+
+            </div>
+          </div>
+        </div>
+
+      `).join("");
+    }
+
+    function toggleCart() {
+
+      document
+        .getElementById("cart-drawer")
+        .classList.toggle("hidden");
+
+    }
+
+    function toggleMobileMenu() {
+
+      document
+        .getElementById("mobile-menu")
+        .classList.toggle("hidden");
+
+    }
+
+    function copyAddress() {
+
+      const address = document
+        .getElementById("store-address")
+        .innerText
+        .trim();
+
+      navigator.clipboard.writeText(address)
+
+        .then(() => {
+          showToast("Alamat butik berhasil disalin!");
+        })
+
+        .catch(() => {
+          showToast("Gagal menyalin alamat.");
+        });
+
+    }
+
+    function openCheckout() {
+
+      toggleCart();
+
+      const modal =
+        document.getElementById("checkout-modal");
+
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+
+    }
+
+    function closeCheckout() {
+
+      const modal =
+        document.getElementById("checkout-modal");
+
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+
+    }
+
+    function submitOrder(e) {
+      e.preventDefault();
+
+      if (cart.length === 0) {
+        showToast("Tas belanja masih kosong.");
+        return;
+      }
+
+      const name = document.getElementById("checkout-name").value.trim();
+      const phone = document.getElementById("checkout-phone").value.trim();
+      const address = document.getElementById("checkout-address").value.trim();
+      const shipping = document.getElementById("checkout-shipping").value;
+
+      const orderNo = "KURO-" + Math.floor(100000 + Math.random() * 900000);
+      const totalPrice = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+      const itemsText = cart.map((item, idx) =>
+        `${idx + 1}. ${item.name} (${item.size}) x${item.qty} - ${formatRupiah(item.price * item.qty)}`
+      ).join("\n");
+
+      const message =
+        `Halo KURO Fashion, saya ingin membuat pesanan baru:\n\n` +
+        `*No. Pesanan:* ${orderNo}\n` +
+        `--------------------------------\n` +
+        `*Rincian Produk:*\n${itemsText}\n` +
+        `--------------------------------\n` +
+        `*Total Pembayaran:* ${formatRupiah(totalPrice)}\n\n` +
+        `*Detail Pengiriman:*\n` +
+        `• Nama: ${name}\n` +
+        `• No. WA: ${phone}\n` +
+        `• Alamat: ${address}\n` +
+        `• Pengiriman: ${shipping}\n\n` +
+        `Mohon info ketersediaan stok dan pembayaran. Terima kasih!`;
+
+      const waNumber = "6283159017398";
+      const waUrl = `https://wa.me/${waNumber}?text=${encodeURIComponent(message)}`;
+
+      window.open(waUrl, "_blank", "noopener,noreferrer");
+
+      cart = [];
+      updateCartUI();
+      e.target.reset();
+      closeCheckout();
+
+      showToast(`Pesanan ${orderNo} diarahkan ke WhatsApp!`);
+    }
+
+    // Inisialisasi awal
+    renderProducts(products);
+
+  </script>
+
+</body>
+</html>
